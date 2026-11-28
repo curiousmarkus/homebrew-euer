@@ -10,12 +10,18 @@ on:
       - scripts/update_formula.py
       - .github/workflows/update-formula.yml
   schedule:
-    - cron: "0 */6 * * *"
+    - cron: "0 */12 * * *"
   workflow_dispatch:
+    inputs:
+      force_test:
+        description: "Run Homebrew formula tests even when PyPI is unchanged"
+        type: boolean
+        required: false
+        default: false
 
 concurrency:
   group: homebrew-formula-update
-  cancel-in-progress: false
+  cancel-in-progress: true
 
 jobs:
   prepare:
@@ -23,6 +29,8 @@ jobs:
     runs-on: ubuntu-latest
     permissions:
       contents: read
+    outputs:
+      changed: ${{ steps.diff.outputs.changed }}
     steps:
       - name: Repository auschecken
         run: git clone --depth 1 "https://github.com/${GITHUB_REPOSITORY}.git" .
@@ -30,16 +38,28 @@ jobs:
         run: |
           python3 scripts/update_formula.py Formula/euer.rb
           python3 scripts/update_formula.py Formula/euer-datev.rb
+      - name: Auf geänderte Formulas prüfen
+        id: diff
+        run: |
+          if git diff --quiet -- Formula/euer.rb Formula/euer-datev.rb; then
+            echo "changed=false" >> "$GITHUB_OUTPUT"
+            echo "Keine neue PyPI-Version vorhanden; Test-Matrix wird übersprungen."
+          else
+            echo "changed=true" >> "$GITHUB_OUTPUT"
+          fi
       - name: Geprüfte Kandidaten speichern
+        if: steps.diff.outputs.changed == 'true' || inputs.force_test == true
         uses: actions/upload-artifact@v4
         with:
           name: updated-formulae
           path: Formula/*.rb
           if-no-files-found: error
+          retention-days: 1
 
   test:
     name: Formula prüfen (${{ matrix.os }})
     needs: prepare
+    if: needs.prepare.outputs.changed == 'true' || inputs.force_test == true
     runs-on: ${{ matrix.os }}
     permissions:
       contents: read
@@ -112,7 +132,8 @@ jobs:
 
   commit:
     name: Geprüfte Formula übernehmen
-    needs: test
+    needs: [prepare, test]
+    if: needs.prepare.outputs.changed == 'true'
     runs-on: ubuntu-latest
     permissions:
       contents: write

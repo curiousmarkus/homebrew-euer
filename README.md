@@ -14,8 +14,8 @@ brew install curiousmarkus/euer/euer curiousmarkus/euer/euer-datev
 euer datev --help
 ```
 
-Der Workflow prüft alle sechs Stunden PyPI auf stabile sdists, aktualisiert beide
-Formeln, testet sie auf macOS und Linux und committet exakt die getesteten Dateien.
+Der Workflow prüft alle zwölf Stunden PyPI auf stabile sdists, führt Tests und
+Formula-Upload nur bei Änderungen aus und übernimmt exakt die geprüften Dateien.
 Für lokale Wartung:
 
 ```bash
