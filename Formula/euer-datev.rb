@@ -3,8 +3,8 @@ class EuerDatev < Formula
 
   desc "DATEV-kompatibler Export (EXTF 700) für euer"
   homepage "https://euer-buchhaltung.de/datev"
-  url "https://files.pythonhosted.org/packages/4b/14/c8803cef60feabb63c2628aa292fbcb5c09230eb87c6000628fc968543c1/euer_datev-0.6.0.tar.gz"
-  sha256 "3dfb54fa7c494d390a7c3ad4b8ae7d34ba787b7968e506e9721920c546278960"
+  url "https://files.pythonhosted.org/packages/b7/32/65bb6f71472875cb5907a07a98107cd95102c9ce883d590565a6d3a618e8/euer_datev-0.7.0.tar.gz"
+  sha256 "df1eaa27de0ef20f9ed6888d23d06e455f2df4d8d3cbf1291482303189b4bdb5"
   license :cannot_represent
 
   depends_on "python"
