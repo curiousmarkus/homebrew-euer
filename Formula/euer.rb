@@ -3,8 +3,8 @@ class Euer < Formula
 
   desc "Lokale EÜR-Buchhaltung für Freelancer und Kleinunternehmer"
   homepage "https://github.com/curiousmarkus/euer"
-  url "https://files.pythonhosted.org/packages/d9/5a/81230ddde74ea479dfbfd349e6ae4bb55745388c3e036ae1114718a7f895/euer-0.18.0.tar.gz"
-  sha256 "ca5dbd11dfa35dc257a8b6866dfc73b486ab876848ab31124f64de12b50c9180"
+  url "https://files.pythonhosted.org/packages/5e/ce/b7b041f759719a233589b6c2b3ef4bf7c2adfeb255fb7fe913db57fb6200/euer-0.19.0.tar.gz"
+  sha256 "cd5789a66e47f1bf24e8544790896837f22c28e26541e8d71a55f98b9afd237f"
   license "AGPL-3.0-or-later"
 
   depends_on "python"
