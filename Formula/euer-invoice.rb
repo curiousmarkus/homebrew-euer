@@ -4,15 +4,15 @@ class EuerInvoice < Formula
 
   desc "Lokale E-Rechnungs-Engine für KI-Agenten"
   homepage "https://euer-buchhaltung.de/e-rechnung"
-  url "https://github.com/curiousmarkus/euer-invoice-releases/releases/download/v0.6.0/euer_invoice-0.6.0.tar.gz"
-  sha256 "12806572ba2b1a041df2bce2ab30797cf3dc547c66f9cfe89556120328e8df4a"
+  url "https://github.com/curiousmarkus/euer-invoice-releases/releases/download/v0.7.0/euer_invoice-0.7.0.tar.gz"
+  sha256 "b2740e679bcc8f7af85b4995d8b41aaa66436a12f22439c0ca1f4fd4a4c97758"
   license :cannot_represent
 
   depends_on "openjdk@21"
   depends_on "python"
 
   resource "toolchain" do
-    url "https://github.com/curiousmarkus/euer-invoice-releases/releases/download/v0.6.0/euer-invoice-toolchain-0.6.0.tar.gz"
+    url "https://github.com/curiousmarkus/euer-invoice-releases/releases/download/v0.7.0/euer-invoice-toolchain-0.7.0.tar.gz"
     sha256 "60bddcb99766c6f72fd9ec7953628991bd692262dbdb51cda8b7630a91a3b304"
   end
 
